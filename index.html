@@ -2,10 +2,215 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://soon.iknowit.cc/?redirect=https://var.al">
-  <title>Var.alRedirecionando...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Var.al - Redirecionando para página de manutenção">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#667eea">
+  <title>Var.al - Redirecionando...</title>
+
+  <!-- Preconnect to target domain -->
+  <link rel="preconnect" href="https://soon.iknowit.cc">
+  <link rel="dns-prefetch" href="https://soon.iknowit.cc">
+
+  <!-- Inline critical CSS for fastest loading -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .logo {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #fff, #f0f0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .message {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .progress-container {
+      margin: 30px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fff, #f0f0f0);
+      border-radius: 3px;
+      animation: progress 3s ease-in-out;
+      transform-origin: left;
+    }
+
+    @keyframes progress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .fallback-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .fallback-link:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .countdown {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      .logo {
+        font-size: 2.5rem;
+      }
+
+      .message {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
 </head>
-<body>
-  <p>Var.al </p> - Se voçe não for redirecionado, <a href="https://soon.iknowit.cc/?redirect=https://var.al">clique aqui</a>.</p>
+<body class="var-al-theme">
+  <div class="container var-al">
+    <div class="logo">Var.al</div>
+    <div class="message">
+      <div class="spinner"></div>
+      Redirecionando para página de manutenção...
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="countdown" id="countdown">
+        <span class="status-indicator"></span>
+        Redirecionando em <span id="timer">3</span> segundos
+      </div>
+    </div>
+
+    <a href="https://soon.iknowit.cc/?redirect=https://var.al" class="fallback-link" id="fallback">
+      Clique aqui se não for redirecionado automaticamente
+    </a>
+
+    <div class="brand-info">
+      <span class="connection-status">Verificando conexão...</span>
+    </div>
+  </div>
+
+  <script>
+    // Simple fallback for browsers without modern JS support
+    setTimeout(function() {
+      if (window.location.href.indexOf('var.al.github.io') !== -1) {
+        window.location.href = 'https://soon.iknowit.cc/?redirect=https://var.al';
+      }
+    }, 5000);
+
+    // Enhanced redirect manager (if supported)
+    document.addEventListener('DOMContentLoaded', function() {
+      // Simple countdown for basic browsers
+      var timeLeft = 3;
+      var timerElement = document.getElementById('timer');
+      var countdownElement = document.getElementById('countdown');
+
+      var countdown = setInterval(function() {
+        timeLeft--;
+        if (timerElement) timerElement.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          if (countdownElement) {
+            countdownElement.innerHTML = '<span class="status-indicator"></span>Redirecionando agora...';
+          }
+
+          setTimeout(function() {
+            window.location.href = 'https://soon.iknowit.cc/?redirect=https://var.al';
+          }, 500);
+        }
+      }, 1000);
+
+      // Connection status
+      var statusElement = document.querySelector('.connection-status');
+      if (statusElement) {
+        statusElement.textContent = navigator.onLine ? 'Conectado' : 'Sem conexão';
+        statusElement.style.color = navigator.onLine ? '#4ade80' : '#ff6b6b';
+      }
+
+      // Preload target page
+      var link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = 'https://soon.iknowit.cc/?redirect=https://var.al';
+      document.head.appendChild(link);
+    });
+  </script>
 </body>
 </html>
